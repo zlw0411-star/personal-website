@@ -37,7 +37,7 @@ Sites 项目已注册，但公网部署最终走的是 Cloudflare Workers（见�
 
 部署到 Sites 时，网站通过 HTTPS 提供访问，并使用云端 D1/KV 保存网站数据。公开页面只需要公开内容；不要把内容数据库或迁移数据提交到 Git。需要迁移正文时，通过网站管理员 API 导入，迁移数据独立于源码仓库管理。
 
-生产环境默认关闭管理功能。需要启用时，在 Sites 的服务端 runtime 配置 `SITE_ADMIN_ENABLED=true`，并将 `SITE_ORIGIN` 设置为网站的精确 origin（包含协议和域名，不带路径）；浏览器端不读取管理密钥或这些服务端变量。公开页面的“管理内容”入口始终显示，真正的访问控制由服务端 gate 和管理员密码认证执行。
+生产环境默认关闭管理功能。需要启用时，在 Sites 的服务端 runtime 配置 `SITE_ADMIN_ENABLED=true`，并将 `SITE_ORIGIN` 设置为网站的精确 origin（包含协议和域名，不带路径）；浏览器端不读取管理密钥或这些服务端变量。“管理内容”入口仅在当前 origin 允许管理时显示，真正的访问控制仍由服务端 gate 和管理员密码认证执行。
 
 首次在空云端数据库启用管理员认证时，在服务端 secret 中设置 `SITE_INITIAL_SECURITY`，其值为带盐密码哈希记录。该初始化只在 security 表为空时写入；如果表中已有管理员密码，则不会覆盖。请勿把 secret 或哈希记录写入 Git、公开页面或部署说明。设置完成后，可通过 `/admin` 登录并使用管理员 API 导入正文。
 
@@ -45,7 +45,11 @@ Sites 项目已注册，但公网部署最终走的是 Cloudflare Workers（见�
 
 ## 页面与内容填写
 
-主导航包含「首页」「项目」和「关于」。首页展示个人资料、精选项目和个人介绍；项目页将案例按「大学期间」「实习期间」和「工作期间」分组，并提供各项目的详细介绍。旧 `/experience` 地址会转到大学期间的项目列表；原 `/about` 地址会转到首页。在管理页编辑的个人资料会显示在网站中。
+主导航包含「首页」「项目」和「关于」。首页展示个人资料、精选项目和个人介绍；项目页将案例按「大学期间」「实习期间」和「工作期间」分组，并提供各项目的详细介绍。旧 `/experience` 地址会转到大学期间的项目列表；`/about` 是独立的个人介绍和联系方式页面。在管理页编辑的个人资料会显示在网站中。
+
+公开页面提供 canonical、Open Graph 和 Twitter 分享信息；`/sitemap.xml` 包含公开页面、项目详情和已发布且公开的文章，草稿、私密文章及管理页面不会列入。`/robots.txt` 声明站点地图并禁止抓取管理和 API 路径。规范域名集中维护在 `lib/site-metadata.ts`，更换公网域名时需同步更新。站内普通链接统一使用 `SiteLink`，公开页面、后台和错误页均使用整页导航。
+
+依赖通过 `package-lock.json` 固定。Cloudflare 工具链保留 Miniflare 4（`@cloudflare/vite-plugin@1.49.0` / `wrangler@4.116.0`），避免在本次修复中迁移到 Miniflare 5 测试版的存储与脚本接口。`package.json` 对 sharp、undici、fflate 和旧 esbuild 引用的 overrides 用于修复传递依赖告警；调整工具链或删除这些约束时，请重跑依赖扫描与隔离持久化验证。
 
 管理页仍可维护学习与工作经历文章，供内容管理和资料整理使用。项目页的案例卡片和「大学期间」「实习期间」「工作期间」分组来自项目数据；修改项目介绍请更新 `lib/portfolio-data.ts`。
 
@@ -65,7 +69,7 @@ npm run verify:portfolio
 
 ## 验证本地 API
 
-本地页面检查、已停用生活路由的 404 检查、TypeScript 类型检查和生产构建均已通过。生产构建直接由 Miniflare 加载的隔离验收通过 55 项检查，覆盖管理员鉴权、内容与媒体 CRUD、公开/私密访问、个人资料及文章/图片重启持久化、登出复放和错误密码锁定，可用 `node scripts/verify-hosted-miniflare.mjs` 重跑。该路径不经过 Wrangler Dev Proxy。
+本地页面检查、已停用生活路由的 404 检查、TypeScript 类型检查和生产构建均已通过。生产构建直接由 Miniflare 加载的隔离验收通过 59 项检查，覆盖管理员鉴权、内容与媒体 CRUD、公开/私密访问、个人资料及文章/图片重启持久化、登出复放、错误密码锁定及站点地图的公开/草稿/私密文章边界，可用 `node scripts/verify-hosted-miniflare.mjs` 重跑。该路径不经过 Wrangler Dev Proxy。
 
 另一条隔离验收通过 Wrangler Dev Proxy 启动同一生产构建，但管理员登录 POST 返回 503，响应称 Worker 在请求期间重启。只读生命周期记录没有捕获登录窗口内的 reload/error 事件，因此触发原因仍未知。管理员登录通过直接 Miniflare 对照，但 Wrangler 代理模式验收仍未完成。这是上线前的隔离验收记录，不代表当前公网 Worker 的故障，也不能据此宣称公网管理功能已通过验收。生产管理功能仍默认关闭。相关隔离报告保存在各自 `.sites-runtime/hosted-qa-*` 和 `.sites-runtime/hosted-miniflare-*` 目录。
 

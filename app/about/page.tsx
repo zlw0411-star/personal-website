@@ -3,13 +3,11 @@ import { DEFAULT_PROFILE } from "@/lib/content-types";
 import { getProfile } from "@/lib/server/content";
 import { SiteShell } from "@/components/public/SiteShell";
 import About from "@/components/public/resume-template/About";
+import { publicPageMetadata } from "@/lib/site-metadata";
 
 export const dynamic = "force-dynamic";
 
-export const metadata: Metadata = {
-  title: "关于",
-  description: "关于我、联系方式与正在持续学习的方向。",
-};
+export const metadata: Metadata = publicPageMetadata("/about", "关于", "关于我、联系方式与正在持续学习的方向。");
 
 export default async function AboutPage() {
   const profile = (await getProfile().catch(() => DEFAULT_PROFILE)) ?? DEFAULT_PROFILE;

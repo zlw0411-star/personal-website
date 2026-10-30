@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import Link from "next/link";
+import { SiteLink as Link } from "@/components/public/SiteLink";
 import { CATEGORY_INFO, type Category, type EntrySummary, formatDate } from "@/lib/content-types";
 import styles from "./admin.module.css";
 

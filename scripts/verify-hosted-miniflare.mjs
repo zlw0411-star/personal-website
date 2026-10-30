@@ -133,11 +133,16 @@ async function verifyRestartPersistence(password) {
   const entryId = createdBody.entry?.id;
   record(assertions, created.status === 201 && typeof entryId === "string", "authenticated admin can create a private restart fixture article", created.status);
   record(assertions, (await workerRequest(worker, `/api/entries/${entryId}`)).status === 404 && (await workerRequest(worker, `/api/media/${mediaId}`)).status === 404, "private restart fixture article and media stay hidden before restart");
+  const privateSitemap = await workerRequest(worker, "/sitemap.xml");
+  const privateSitemapText = await privateSitemap.text();
+  record(assertions, privateSitemap.status === 200 && privateSitemapText.includes("/projects/campus-card-system") && !privateSitemapText.includes(entryId), "sitemap lists portfolio pages without private drafts", privateSitemap.status);
 
   const draftPublic = await workerRequest(worker, `/api/admin/entries/${entryId}`, { method: "PUT", write: true, cookie, headers: { "Content-Type": "application/json" }, body: JSON.stringify({ ...payload, visibility: "public" }) });
   const publicDraftListResponse = await workerRequest(worker, "/api/entries?category=learning");
   const publicDraftList = await publicDraftListResponse.json().catch(() => ({}));
   record(assertions, draftPublic.ok && publicDraftListResponse.status === 200 && Array.isArray(publicDraftList.entries) && (await workerRequest(worker, `/api/entries/${entryId}`)).status === 404 && (await workerRequest(worker, `/api/media/${mediaId}`)).status === 404 && !publicDraftList.entries.some(entry => entry.id === entryId), "draft public article and media remain hidden from detail, media, and public list", publicDraftListResponse.status);
+  const draftSitemap = await workerRequest(worker, "/sitemap.xml");
+  record(assertions, draftSitemap.status === 200 && !(await draftSitemap.text()).includes(entryId), "sitemap excludes public drafts", draftSitemap.status);
   const restoreDraftPrivate = await workerRequest(worker, `/api/admin/entries/${entryId}`, { method: "PUT", write: true, cookie, headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) });
   record(assertions, restoreDraftPrivate.ok, "draft fixture visibility is restored before restart", restoreDraftPrivate.status);
 
@@ -169,9 +174,13 @@ async function verifyRestartPersistence(password) {
   const publishResponse = await workerRequest(worker, `/api/admin/entries/${entryId}`, { method: "PUT", write: true, cookie: restartedCookie, headers: { "Content-Type": "application/json" }, body: JSON.stringify(published) });
   record(assertions, publishResponse.ok, "persisted article can be published after restart", publishResponse.status);
   record(assertions, (await workerRequest(worker, `/api/entries/${entryId}`)).status === 200 && (await workerRequest(worker, `/api/media/${mediaId}`)).status === 200, "public article and media become available after restart");
+  const publicSitemap = await workerRequest(worker, "/sitemap.xml");
+  record(assertions, publicSitemap.status === 200 && (await publicSitemap.text()).includes(`/entries/${entryId}`), "sitemap includes published public articles", publicSitemap.status);
   const privateResponse = await workerRequest(worker, `/api/admin/entries/${entryId}`, { method: "PUT", write: true, cookie: restartedCookie, headers: { "Content-Type": "application/json" }, body: JSON.stringify({ ...published, visibility: "private" }) });
   record(assertions, privateResponse.ok, "persisted article can return to private after restart", privateResponse.status);
   record(assertions, (await workerRequest(worker, `/api/entries/${entryId}`)).status === 404 && (await workerRequest(worker, `/api/media/${mediaId}`)).status === 404, "published private article and media are hidden after restart");
+  const hiddenSitemap = await workerRequest(worker, "/sitemap.xml");
+  record(assertions, hiddenSitemap.status === 200 && !(await hiddenSitemap.text()).includes(entryId), "sitemap removes published articles when made private", hiddenSitemap.status);
 
   const removedEntry = await workerRequest(worker, `/api/admin/entries/${entryId}`, { method: "DELETE", write: true, cookie: restartedCookie });
   record(assertions, removedEntry.ok, "isolated restart article fixture is cleaned up", removedEntry.status);

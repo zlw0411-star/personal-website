@@ -1,12 +1,18 @@
-import Link from "next/link";
+import { SiteLink as Link } from "@/components/public/SiteLink";
 import { ArrowLeft, ArrowUpRight } from "lucide-react";
 import { notFound } from "next/navigation";
 import { DEFAULT_PROFILE, formatDate, CATEGORY_INFO } from "@/lib/content-types";
 import { getProfile, getPublicEntry } from "@/lib/server/content";
 import { SiteShell } from "@/components/public/SiteShell";
 import { RichText } from "@/components/public/RichText";
+import { publicPageMetadata } from "@/lib/site-metadata";
 export const dynamic = "force-dynamic";
 export const revalidate = 0;
+export async function generateMetadata({ params }: { params: Promise<{ id: string }> }) {
+ const { id } = await params;
+ const entry = await getPublicEntry(id);
+ return entry ? publicPageMetadata(`/entries/${encodeURIComponent(id)}`, entry.title, entry.summary || entry.title) : { robots: { index: false, follow: false } };
+}
 function safeUrl(url: string) { return /^https?:\/\//i.test(url) ? url : null; }
 export default async function EntryDetail({ params }: { params: Promise<{ id: string }> }) {
  const { id } = await params;

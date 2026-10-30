@@ -27,6 +27,11 @@ export async function getPublicEntry(id: string): Promise<Entry | null> {
   const [row] = await getDb().select().from(entries).where(and(eq(entries.id, id), publicOther)).limit(1);
   return row ? decode(row) : null;
 }
+export async function listPublicEntryLocations(): Promise<{ id: string; updatedAt: string }[]> {
+  return getDb().select({ id: entries.id, updatedAt: entries.updatedAt }).from(entries)
+    .where(and(ne(entries.category, "life"), eq(entries.status, "published"), eq(entries.visibility, "public")))
+    .orderBy(desc(entries.updatedAt));
+}
 export async function listAdminEntries(): Promise<EntrySummary[]> {
   const rows = await getDb().select({
     id: entries.id, category: entries.category, title: entries.title, summary: entries.summary,

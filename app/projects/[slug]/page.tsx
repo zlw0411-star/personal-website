@@ -6,6 +6,7 @@ import { DEFAULT_PROFILE } from "@/lib/content-types";
 import { getProfile } from "@/lib/server/content";
 import { getPortfolioProject, PORTFOLIO_PROJECTS } from "@/lib/portfolio-data";
 import { SiteShell } from "@/components/public/SiteShell";
+import { publicPageMetadata } from "@/lib/site-metadata";
 
 export const dynamic = "force-dynamic";
 
@@ -16,7 +17,7 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
   const project = getPortfolioProject(slug);
-  return project ? { title: project.title, description: project.summary } : {};
+  return project ? publicPageMetadata(`/projects/${project.slug}`, project.title, project.summary) : {};
 }
 
 export default async function ProjectDetailPage({ params }: { params: Promise<{ slug: string }> }) {

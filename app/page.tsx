@@ -8,8 +8,13 @@ import About from "@/components/public/resume-template/About";
 import Hero from "@/components/public/resume-template/Hero";
 import Reveal from "@/components/public/Reveal";
 import { PortfolioProjectCard } from "@/components/public/PortfolioProjectCard";
+import { publicPageMetadata } from "@/lib/site-metadata";
 
 export const dynamic = "force-dynamic";
+export const metadata = {
+  ...publicPageMetadata("/", "个人作品集", "记录我的项目、学习经历与持续成长。"),
+  title: { absolute: "个人作品集" },
+};
 
 export default async function Home() {
   const profile = (await getProfile().catch(() => DEFAULT_PROFILE)) ?? DEFAULT_PROFILE;

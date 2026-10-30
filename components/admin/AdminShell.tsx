@@ -1,5 +1,5 @@
 "use client";
-import Link from "next/link";
+import { SiteLink as Link } from "@/components/public/SiteLink";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
 import styles from "./admin.module.css";

@@ -4,13 +4,11 @@ import { getProfile } from "@/lib/server/content";
 import { PORTFOLIO_PROJECTS, PORTFOLIO_STAGES } from "@/lib/portfolio-data";
 import { SiteShell } from "@/components/public/SiteShell";
 import { PortfolioProjectCard } from "@/components/public/PortfolioProjectCard";
+import { publicPageMetadata } from "@/lib/site-metadata";
 
 export const dynamic = "force-dynamic";
 
-export const metadata: Metadata = {
-  title: "项目",
-  description: "课程设计、个人项目与实践案例。",
-};
+export const metadata: Metadata = publicPageMetadata("/projects", "项目", "课程设计、个人项目与实践案例。");
 
 export default async function ProjectsPage() {
   const profile = (await getProfile().catch(() => DEFAULT_PROFILE)) ?? DEFAULT_PROFILE;

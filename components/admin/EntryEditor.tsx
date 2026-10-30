@@ -1,6 +1,6 @@
 "use client";
 import { ChangeEvent, useEffect, useRef, useState } from "react";
-import Link from "next/link";
+import { SiteLink as Link } from "@/components/public/SiteLink";
 import { useRouter } from "next/navigation";
 import { EditorContent, useEditor } from "@tiptap/react";
 import StarterKit from "@tiptap/starter-kit";

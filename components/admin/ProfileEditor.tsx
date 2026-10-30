@@ -1,6 +1,6 @@
 "use client";
 import { ChangeEvent, FormEvent, useEffect, useLayoutEffect, useRef, useState } from "react";
-import Link from "next/link";
+import { SiteLink as Link } from "@/components/public/SiteLink";
 import { DEFAULT_PROFILE, mediaUrl, Profile, ProfileGeneration, Contact, EntrySummary, profileContacts } from "@/lib/content-types";
 import styles from "./admin.module.css";
 

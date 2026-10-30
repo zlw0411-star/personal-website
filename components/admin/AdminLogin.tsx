@@ -1,6 +1,6 @@
 "use client";
 import { FormEvent, useState } from "react";
-import Link from "next/link";
+import { SiteLink as Link } from "@/components/public/SiteLink";
 import styles from "./admin.module.css";
 
 export default function AdminLogin({configured}:{configured:boolean}){

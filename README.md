@@ -29,7 +29,7 @@ Windows 用户也可以双击项目根目录的 `启动网站.cmd`。它会在�
 
 ## 公网部署（Cloudflare Workers）
 
-本站已部署到 Cloudflare Workers：Worker `aboutme`，地址 `https://aboutme.lingwei.workers.dev`，数据在云端 D1（亚太）与 KV。**部署手册见 [DEPLOY.md](DEPLOY.md)**，包含从注册账号、建资源到发布、回滚、内容同步的完整步骤；日常改完代码后用 `npm run build` 加 `npm run deploy:cf` 重新发布。
+本站已部署到 Cloudflare Workers：Worker `aboutme`，地址 `https://lingweiz.cn`，数据在云端 D1（亚太）与 KV。**部署手册见 [DEPLOY.md](DEPLOY.md)**，包含从注册账号、建资源到发布、回滚、内容同步的完整步骤；日常改完代码后用 `npm run build` 加 `npm run deploy:cf` 重新发布。
 
 ### Sites 公网环境
 

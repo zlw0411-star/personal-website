@@ -5,8 +5,8 @@
 | 项目 | 核对版本 | 本次内容调整 |
 | --- | --- | --- |
 | 青禾校园卡管理系统 | [f1a1a06](https://github.com/zlw0411-star/campus-card-system/commit/f1a1a063deb353098ed45ae5cd245ba1f230d438) | 未变化：维持原交易恢复、账户与会话边界描述 |
-| 航空订票系统 | [052002d](https://github.com/zlw0411-star/air-ticket-system/commit/052002dc72e63826ed58d9371da4ee6933aaccc4) | 新增 Redis 7 集成（航班 Cache-Aside 缓存、分布式锁、JWT `jti` 黑名单与 Lua 滑动窗口限流）、Docker Compose 及 GitHub Actions CI |
-| Java EE 餐饮点餐系统 | [6339c25](https://github.com/zlw0411-star/java-ee/commit/6339c2596dce5b5bbad5b5738cdee9158ef41579) | 补充 Docker Compose（MySQL 8 / Nacos）与 GitHub Actions CI 配置说明；业务功能未变 |
+| 航空订票系统 | [ba30a08](https://github.com/zlw0411-star/air-ticket-system/commit/ba30a08) | 升级 Caffeine + Redis 7 两级缓存、UserVO 实体隔离、ErrorCodeEnum、XssFilter、Actuator 健康检查与 18 项单测 CI |
+| Java EE 餐饮点餐系统 | [ab9b6a5](https://github.com/zlw0411-star/java-ee/commit/ab9b6a5) | 补充订单状态机与 OpenFeign 降级单测（共 11 项）、双服务 Actuator 健康检查与 GitHub Actions CI |
 | Desktop Pet | [d08f0d9](https://github.com/zlw0411-star/desktop-pet/commit/d08f0d97743c37bb4cf9eccd1fa7e15a0b792e5f) | 未变化：三页设置、专注模式、本地模板聊天、在线停止与重试 |
 | 学习资料分析助手 | [4453453](https://github.com/zlw0411-star/cs-study-assistant/commit/44534535179e9fdad4d29ea203a29020e0574815) | 未变化：四格式导入、桌面/Web、离线目录与可选在线分析 |
 | 余烬试炼 | [44c4c34](https://github.com/zlw0411-star/emberfall-arena/commit/44c4c349b6f4adff343569858c5efa9bdb847434) | 补充首领模式近身护佑与 1.5 倍经验、AI 躲避与复活/观战修复及无头浏览器冒烟测试 |

@@ -84,6 +84,7 @@ test("game documents its three modes, controls, and melee damage boundary", () =
 test("air ticket system and java-ee reflect Redis and CI updates", () => {
   const air = getPortfolioProject("air-ticket-system");
   assert.ok(air.stack.includes("Redis 7"));
+  assert.ok(air.stack.includes("Springdoc OpenAPI"));
   assert.ok(air.stack.includes("Docker Compose"));
   assert.ok(air.stack.includes("GitHub Actions"));
   assert.match(air.summary, /Redis 7/);

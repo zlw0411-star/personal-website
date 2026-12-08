@@ -1,4 +1,13 @@
-# 当前进度（2026-10-19）
+# 当前进度（2026-12-08）
+
+## 状态：已完成并发布
+
+- 已对照六个公开 GitHub 仓库默认分支核对最新提交：航空订票 `052002dc72e63826ed58d9371da4ee6933aaccc4`、餐饮点餐 `6339c2596dce5b5bbad5b5738cdee9158ef41579`、余烬试炼 `44c4c349b6f4adff343569858c5efa9bdb847434`；校园卡、Desktop Pet、学习资料分析助手 SHA 未变。
+- 更新 `lib/portfolio-data.ts` 与 `scripts/verify-portfolio.mjs`：航空订票补充 Redis 7（航班 Cache-Aside 缓存、分布式锁、JWT `jti` 黑名单与 Lua 滑动窗口限流）、Docker Compose 及 GitHub Actions CI；餐饮点餐补充 Docker Compose 与 GitHub Actions CI；余烬试炼补充首领近身护佑与 1.5 倍经验、AI 躲避与修复及无头浏览器冒烟测试说明。
+- 已执行 `npm run verify:portfolio`（8/8 通过）、`npm run typecheck`、改动文件 ESLint 与 `npm run build`；未运行六个来源项目的业务测试。
+- 已发布到 <https://lingweiz.cn>，Cloudflare Worker `aboutme` 版本 `b782f3ed-73ed-4df4-9abc-01b8ecefba00`。
+
+# 交接进度（2026-10-19）
 
 ## 状态：已完成并发布
 

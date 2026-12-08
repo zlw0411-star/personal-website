@@ -81,6 +81,23 @@ test("game documents its three modes, controls, and melee damage boundary", () =
   assert.ok(project.limitations.some(text => text.includes("不含翻滚、格挡或弹反")));
 });
 
+test("air ticket system and java-ee reflect Redis and CI updates", () => {
+  const air = getPortfolioProject("air-ticket-system");
+  assert.ok(air.stack.includes("Redis 7"));
+  assert.ok(air.stack.includes("Docker Compose"));
+  assert.ok(air.stack.includes("GitHub Actions"));
+  assert.match(air.summary, /Redis 7/);
+  const airImpl = air.implementation.map(item => item.description).join("\n");
+  assert.match(airImpl, /Cache-Aside/);
+  assert.match(airImpl, /滑动窗口/);
+  assert.match(airImpl, /黑名单/);
+  assert.ok(air.limitations.some(text => text.includes("按降级策略放行")));
+
+  const javaEe = getPortfolioProject("java-ee-ordering");
+  assert.ok(javaEe.stack.includes("Docker Compose"));
+  assert.ok(javaEe.stack.includes("GitHub Actions"));
+});
+
 test("updated portfolio pages retain the plain-anchor navigation workaround", () => {
   for (const path of ["app/page.tsx", "app/projects/[slug]/page.tsx"]) {
     const source = readFileSync(new URL(`../${path}`, import.meta.url), "utf8");

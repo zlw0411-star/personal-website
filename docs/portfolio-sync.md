@@ -1,21 +1,21 @@
-# 作品集内容同步（2026-10-19）
+# 作品集内容同步（2026-12-08）
 
-项目介绍由 `lib/portfolio-data.ts` 维护，不会自动随 GitHub 提交更新。以下记录各项目最近一次核对的公开版本；首次同步时本地 HEAD 与远端一致，后续游戏更新直接对照远端固定提交的 README 和核心代码。
+项目介绍由 `lib/portfolio-data.ts` 维护，不会自动随 GitHub 提交更新。以下记录各项目最近一次核对的公开版本；首次同步时本地 HEAD 与远端一致，后续更新直接对照远端固定提交的 README 和核心代码。
 
 | 项目 | 核对版本 | 本次内容调整 |
 | --- | --- | --- |
-| 青禾校园卡管理系统 | [f1a1a06](https://github.com/zlw0411-star/campus-card-system/commit/f1a1a063deb353098ed45ae5cd245ba1f230d438) | 本轮只改 `tools.ps1`，未发现业务功能变化；原交易与账户边界保持 |
-| 航空订票系统 | [076986b](https://github.com/zlw0411-star/air-ticket-system/commit/076986b6260376401431cf4e7371f0462c4741fd) | JWT 密钥改用外部配置；缺失或占位密钥时拒绝启动 |
-| Java EE 餐饮点餐系统 | [aa9cd1a](https://github.com/zlw0411-star/java-ee/commit/aa9cd1afaaa50f955de574e68de4720ca6b45207) | 按当前代码补充外部令牌密钥配置；两服务缺少密钥时拒绝启动 |
+| 青禾校园卡管理系统 | [f1a1a06](https://github.com/zlw0411-star/campus-card-system/commit/f1a1a063deb353098ed45ae5cd245ba1f230d438) | 未变化：维持原交易恢复、账户与会话边界描述 |
+| 航空订票系统 | [052002d](https://github.com/zlw0411-star/air-ticket-system/commit/052002dc72e63826ed58d9371da4ee6933aaccc4) | 新增 Redis 7 集成（航班 Cache-Aside 缓存、分布式锁、JWT `jti` 黑名单与 Lua 滑动窗口限流）、Docker Compose 及 GitHub Actions CI |
+| Java EE 餐饮点餐系统 | [6339c25](https://github.com/zlw0411-star/java-ee/commit/6339c2596dce5b5bbad5b5738cdee9158ef41579) | 补充 Docker Compose（MySQL 8 / Nacos）与 GitHub Actions CI 配置说明；业务功能未变 |
 | Desktop Pet | [d08f0d9](https://github.com/zlw0411-star/desktop-pet/commit/d08f0d97743c37bb4cf9eccd1fa7e15a0b792e5f) | 未变化：三页设置、专注模式、本地模板聊天、在线停止与重试 |
 | 学习资料分析助手 | [4453453](https://github.com/zlw0411-star/cs-study-assistant/commit/44534535179e9fdad4d29ea203a29020e0574815) | 未变化：四格式导入、桌面/Web、离线目录与可选在线分析 |
-| 余烬试炼 | [06bf3d6](https://github.com/zlw0411-star/emberfall-arena/commit/06bf3d6dd71304f654431173cb8c11e4255ed0d3) | 新增首领竞伤、四张地图与新技能；保留本地单人对局边界 |
+| 余烬试炼 | [44c4c34](https://github.com/zlw0411-star/emberfall-arena/commit/44c4c349b6f4adff343569858c5efa9bdb847434) | 补充首领模式近身护佑与 1.5 倍经验、AI 躲避与复活/观战修复及无头浏览器冒烟测试 |
 
 ## 核对依据
 
 - 校园卡：`README.md`、`backend/.../ServiceFactory.java`、`web/src/stores/operations.ts`、`web/src/stores/auth.ts`。
-- 订票：`backend/.../flight/FlightService.java`、`FlightInventoryMapper.java`、`order/OrderService.java`、`OrderTimeoutScheduler.java`。
-- 餐饮：`services/order-service/.../OrderController.java`、`Repositories.java`、`ReportController.java`、`database/schema.sql`。
+- 订票：`README.md`、`docker-compose.yml`、`.github/workflows/ci.yml`、`backend/.../flight/FlightService.java`、`cache/{FlightCacheService,RedisLockService}.java`、`ratelimit/{RateLimitAspect,RedisRateLimiter}.java`、`security/{TokenBlacklistService,JwtAuthenticationFilter}.java`、`auth/AuthController.java`、`order/{OrderController,OrderTimeoutScheduler}.java`、`user/UserService.java`。
+- 餐饮：`README.md`、`docker-compose.yml`、`.github/workflows/ci.yml`、`services/order-service/.../OrderController.java`、`Repositories.java`、`ReportController.java`、`database/schema.sql`。
 - 桌宠：`README.md`、`pet/settings_dialog.py`、`pet/personality.py`、`pet/app.py`、`pet/ai/client.py`。
 - 学习助手：`README.md`、`study_assistant/materials.py`、`local_organization.py`、`analysis.py`、`desktop.py`、`desktop_jobs.py`。
 - 游戏：`README.md`、`dist/js/{world,combat,simulation,ai,renderer,app,modes,controls,melee-vfx}.js`、`server.mjs`、`package.json`，以及近战、输入和视觉测试源码。

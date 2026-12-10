@@ -11,7 +11,7 @@ import {
 
 const publicRepos = [
   "campus-card-system", "air-ticket-system", "java-ee", "desktop-pet",
-  "cs-study-assistant", "emberfall-arena",
+  "cs-study-assistant", "emberfall-arena", "docmind",
 ];
 
 test("project slugs, stages and detail content are valid", () => {
@@ -33,7 +33,7 @@ test("project slugs, stages and detail content are valid", () => {
   assert.equal(getPortfolioProject("not-a-project"), undefined);
 });
 
-test("all six verified public repositories have visible HTTPS source links", () => {
+test("all seven verified public repositories have visible HTTPS source links", () => {
   const projects = PORTFOLIO_PROJECTS.filter(project => project.sourceUrl);
   assert.equal(projects.length, publicRepos.length);
   for (const repo of publicRepos) {
@@ -81,18 +81,30 @@ test("game documents its three modes, controls, and melee damage boundary", () =
   assert.ok(project.limitations.some(text => text.includes("不含翻滚、格挡或弹反")));
 });
 
-test("air ticket system and java-ee reflect Redis and CI updates", () => {
+test("air ticket system, java-ee, and docmind reflect latest GitHub updates", () => {
   const air = getPortfolioProject("air-ticket-system");
-  assert.ok(air.stack.includes("Redis 7"));
-  assert.ok(air.stack.includes("Springdoc OpenAPI"));
-  assert.ok(air.stack.includes("Docker Compose"));
-  assert.ok(air.stack.includes("GitHub Actions"));
-  assert.match(air.summary, /Redis 7/);
+  for (const stack of ["Java 21", "Spring Modulith", "Caffeine", "Redis 7", "RabbitMQ", "Resilience4j", "OpenTelemetry", "TypeScript", "Springdoc OpenAPI", "Docker Compose", "Testcontainers", "GitHub Actions"]) {
+    assert.ok(air.stack.includes(stack), `air-ticket-system missing stack: ${stack}`);
+  }
+  assert.match(air.summary, /Java 21/);
   const airImpl = air.implementation.map(item => item.description).join("\n");
   assert.match(airImpl, /Cache-Aside/);
+  assert.match(airImpl, /FOR UPDATE/);
   assert.match(airImpl, /滑动窗口/);
   assert.match(airImpl, /黑名单/);
-  assert.ok(air.limitations.some(text => text.includes("按降级策略放行")));
+  assert.match(airImpl, /RabbitMQ/);
+  assert.ok(air.limitations.some(text => text.includes("降级策略")));
+
+  const docmind = getPortfolioProject("docmind");
+  assert.ok(docmind, "missing docmind project");
+  for (const stack of ["Spring AI 1.0.0", "Apache Tika", "BM25", "pgvector", "GitHub Actions"]) {
+    assert.ok(docmind.stack.includes(stack), `docmind missing stack: ${stack}`);
+  }
+  assert.match(docmind.summary, /Spring AI 1\.0\.0/);
+  const docImpl = docmind.implementation.map(item => item.description).join("\n");
+  assert.match(docImpl, /RRF/);
+  assert.match(docImpl, /MockInterviewService/);
+  assert.ok(docmind.limitations.some(text => text.includes("DASHSCOPE_API_KEY")));
 
   const javaEe = getPortfolioProject("java-ee-ordering");
   assert.ok(javaEe.stack.includes("Docker Compose"));

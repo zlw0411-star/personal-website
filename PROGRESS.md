@@ -1,3 +1,12 @@
+# 当前进度（2026-12-10）
+
+## 状态：已完成并发布
+
+- 已对照七个公开 GitHub 仓库默认分支核对最新提交：新增 `docmind`（`fb9f5fe4205ea76d7113532ed8a38329c451b142`）；航空订票升级到 `64c42c8a43c679216cf610fc740064a65eb692f3`；校园卡与餐饮点餐同步最新文档提交（`a943a816dfc48dac60975b95383cb2a8b06d1b38`、`f1ce1b427a33d8f2ed9f7c729e0bb8f979dd1bb1`）；Desktop Pet、学习资料分析助手、余烬试炼 SHA 未变。
+- 更新 `lib/portfolio-data.ts`、`app/page.tsx` 与 `scripts/verify-portfolio.mjs`：新增 DocMind（Spring AI 1.0.0、8 个 `@Tool`、向量 + 中文 BM25 + RRF + `gte-rerank-v2` 混合检索、确定性 JD 匹配、状态化模拟面试与离线评测 CI）；航空订票同步 Java 21 虚拟线程、Spring Boot 3.4、Spring Modulith、钱包/幂等/VIP/选座 `FOR UPDATE` 当前读、RabbitMQ 延时队列、Resilience4j AI 助手与 OpenTelemetry/Prometheus 可观测性。同时同步更新云端 D1 个人简介。
+- 已执行 `npm run verify:portfolio`（8/8 通过）、`tsc --noEmit`、改动文件 ESLint 与 `npm run build`；未运行七个来源项目的业务测试。
+- 已发布到 <https://lingweiz.cn>，Cloudflare Worker `aboutme` 版本 `54906859-40b0-4d8c-9349-425ea362b68e`。
+
 # 当前进度（2026-12-08）
 
 ## 状态：已完成并发布

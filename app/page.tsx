@@ -26,7 +26,7 @@ export default async function Home() {
         <div>
           <p className="portfolio-kicker">SELECTED WORK</p>
           <h2 id="featured-projects-title">精选项目</h2>
-          <p>精选 Java 后端 / 全栈业务系统与学习资料工具，展示事务并发、Redis 缓存限流、异常恢复和桌面交互方面的项目实践。</p>
+          <p>精选 Java 后端 / 全栈业务系统与学习资料工具，展示并发事务、多级缓存、异常恢复与桌面交互方面的项目实践。</p>
         </div>
         <SiteLink className="portfolio-heading-link" href="/projects">查看全部项目 <ArrowUpRight size={16} aria-hidden="true" /></SiteLink>
       </Reveal>

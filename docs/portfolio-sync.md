@@ -1,20 +1,22 @@
-# 作品集内容同步（2026-12-08）
+# 作品集内容同步（2026-12-10）
 
 项目介绍由 `lib/portfolio-data.ts` 维护，不会自动随 GitHub 提交更新。以下记录各项目最近一次核对的公开版本；首次同步时本地 HEAD 与远端一致，后续更新直接对照远端固定提交的 README 和核心代码。
 
 | 项目 | 核对版本 | 本次内容调整 |
 | --- | --- | --- |
-| 青禾校园卡管理系统 | [f1a1a06](https://github.com/zlw0411-star/campus-card-system/commit/f1a1a063deb353098ed45ae5cd245ba1f230d438) | 未变化：维持原交易恢复、账户与会话边界描述 |
-| 航空订票系统 | [ba30a08](https://github.com/zlw0411-star/air-ticket-system/commit/ba30a08) | 升级 Caffeine + Redis 7 两级缓存、UserVO 实体隔离、ErrorCodeEnum、XssFilter、Actuator 健康检查与 18 项单测 CI |
-| Java EE 餐饮点餐系统 | [ab9b6a5](https://github.com/zlw0411-star/java-ee/commit/ab9b6a5) | 补充订单状态机与 OpenFeign 降级单测（共 11 项）、双服务 Actuator 健康检查与 GitHub Actions CI |
+| 青禾校园卡管理系统 | [a943a81](https://github.com/zlw0411-star/campus-card-system/commit/a943a816dfc48dac60975b95383cb2a8b06d1b38) | 仅 README 模块架构说明补充，业务与安全边界未变 |
+| 航空订票系统 | [64c42c8](https://github.com/zlw0411-star/air-ticket-system/commit/64c42c8a43c679216cf610fc740064a65eb692f3) | 升级 Java 21 虚拟线程、Spring Boot 3.4、Spring Modulith、航空钱包/幂等/VIP/选座 `FOR UPDATE` 当前读、RabbitMQ 延时关单、Resilience4j AI 助手与 OTel/Prometheus 可观测性 |
+| DocMind · AI 求职与模拟面试 Agent | [fb9f5fe](https://github.com/zlw0411-star/docmind/commit/fb9f5fe4205ea76d7113532ed8a38329c451b142) | 新增公开项目：Spring AI 1.0.0、8 个 `@Tool`、向量 + 中文 BM25 + RRF + `gte-rerank-v2` 混合检索、确定性 JD 匹配、状态化模拟面试与离线评测 CI |
+| Java EE 餐饮点餐系统 | [f1ce1b4](https://github.com/zlw0411-star/java-ee/commit/f1ce1b427a33d8f2ed9f7c729e0bb8f979dd1bb1) | README 清理与内部清理文档移除，业务与单测边界未变 |
 | Desktop Pet | [d08f0d9](https://github.com/zlw0411-star/desktop-pet/commit/d08f0d97743c37bb4cf9eccd1fa7e15a0b792e5f) | 未变化：三页设置、专注模式、本地模板聊天、在线停止与重试 |
 | 学习资料分析助手 | [4453453](https://github.com/zlw0411-star/cs-study-assistant/commit/44534535179e9fdad4d29ea203a29020e0574815) | 未变化：四格式导入、桌面/Web、离线目录与可选在线分析 |
-| 余烬试炼 | [44c4c34](https://github.com/zlw0411-star/emberfall-arena/commit/44c4c349b6f4adff343569858c5efa9bdb847434) | 补充首领模式近身护佑与 1.5 倍经验、AI 躲避与复活/观战修复及无头浏览器冒烟测试 |
+| 余烬试炼 | [44c4c34](https://github.com/zlw0411-star/emberfall-arena/commit/44c4c349b6f4adff343569858c5efa9bdb847434) | 未变化：首领模式近身护佑与 1.5 倍经验、AI 躲避与复活/观战修复及无头浏览器冒烟测试 |
 
 ## 核对依据
 
 - 校园卡：`README.md`、`backend/.../ServiceFactory.java`、`web/src/stores/operations.ts`、`web/src/stores/auth.ts`。
-- 订票：`README.md`、`docker-compose.yml`、`.github/workflows/ci.yml`、`backend/.../flight/FlightService.java`、`cache/{FlightCacheService,RedisLockService}.java`、`ratelimit/{RateLimitAspect,RedisRateLimiter}.java`、`security/{TokenBlacklistService,JwtAuthenticationFilter}.java`、`auth/AuthController.java`、`order/{OrderController,OrderTimeoutScheduler}.java`、`user/UserService.java`。
+- 订票：`README.md`、`docker-compose.yml`、`.github/workflows/ci.yml`、`backend/pom.xml`、`backend/src/main/resources/application.yml`、`order/{OrderService,TicketMapper}.java`、`wallet/WalletService.java`、`idempotency/IdempotencyService.java`、`messaging/{RabbitOrderConfig,OrderEventHandler}.java`、`ai/AiAssistantService.java`、`admin/ObservabilityController.java`。
+- DocMind：`README.md`、`pom.xml`、`.github/workflows/ci.yml`、`config/AppConfig.java`、`controller/ChatController.java`、`service/{CareerAgentTools,MockInterviewService,RetrievalService}.java`。
 - 餐饮：`README.md`、`docker-compose.yml`、`.github/workflows/ci.yml`、`services/order-service/.../OrderController.java`、`Repositories.java`、`ReportController.java`、`database/schema.sql`。
 - 桌宠：`README.md`、`pet/settings_dialog.py`、`pet/personality.py`、`pet/app.py`、`pet/ai/client.py`。
 - 学习助手：`README.md`、`study_assistant/materials.py`、`local_organization.py`、`analysis.py`、`desktop.py`、`desktop_jobs.py`。
@@ -23,7 +25,7 @@
 ## 展示策略与边界
 
 - 首页保持三个精选：校园卡、订票、学习助手。两个 Java 业务系统保留主位，新增成熟的桌面/Web 工具；机械臂仍在完整列表中。
-- 六个已公开仓库显示 GitHub 链接。未公开的团队资料不读取、不上传，机械臂与报告平台原有参与范围保持不变。
+- 七个已公开仓库显示 GitHub 链接。未公开的团队资料不读取、不上传，机械臂与报告平台原有参与范围保持不变。
 - 不把测试脚本存在等同于测试通过，不宣称真实模型准确率、真实资金结算、网络多人或固定渲染帧率。
 - 本次不修改数据库中的个人资料、文章、图片、管理员设置或密钥。首页个人介绍仍由原有 Profile 提供。
 - 首页“查看全部项目”和详情返回链接沿用 `SiteLink` 普通锚点，规避固定 vinext 版本已记录的软导航故障。

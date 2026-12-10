@@ -53,7 +53,7 @@ Sites 项目已注册，但公网部署最终走的是 Cloudflare Workers（见�
 
 管理页仍可维护学习与工作经历文章，供内容管理和资料整理使用。项目页的案例卡片和「大学期间」「实习期间」「工作期间」分组来自项目数据；修改项目介绍请更新 `lib/portfolio-data.ts`。
 
-项目介绍按 2026-12-08 的 GitHub 默认分支核对并更新：航空订票系统补充 Redis 7 缓存、分布式锁、JWT 黑名单、Lua 滑动窗口限流与 CI/Docker Compose；餐饮点餐系统补充 Docker Compose 与 CI；余烬试炼补充首领护佑与 1.5 倍经验及修复/冒烟测试说明；其余公开仓库核对 SHA 未变。首页精选仍为校园卡、航空订票和学习资料分析助手。版本和依据见 [作品集同步记录](docs/portfolio-sync.md)；文案由代码维护，不会自动跟随其他仓库更新。
+项目介绍按 2026-12-10 的 GitHub 默认分支核对并更新：新增 DocMind（Spring AI 1.0.0 + Agentic RAG + 混合检索 + 状态化模拟面试）公开项目；航空订票系统升级至 Java 21 虚拟线程、Spring Boot 3.4、Spring Modulith、钱包/幂等/VIP/选座 `FOR UPDATE` 当前读、RabbitMQ 延时队列、Resilience4j AI 助手与 OpenTelemetry 可观测性；校园卡与餐饮点餐同步最新文档核对 SHA，其余公开仓库核对 SHA 未变。首页精选仍为校园卡、航空订票和学习资料分析助手。版本和依据见 [作品集同步记录](docs/portfolio-sync.md)；文案由代码维护，不会自动跟随其他仓库更新。
 
 只读检查作品集数据、公开链接与精选配置（不访问数据库或模型服务）：
 
